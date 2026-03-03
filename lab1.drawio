@@ -1,0 +1,357 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" version="29.5.2" pages="4">
+  <diagram name="Use Case Diagram (Pro)" id="gdswNeGUwtAWqZz60gn6">
+    <mxGraphModel dx="1358" dy="740" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="uc_sys" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=30;" value="Workday HCM: Time &amp; Compensation" vertex="1">
+          <mxGeometry height="580" width="400" x="220" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_login" parent="uc_sys" style="ellipse;whiteSpace=wrap;html=1;" value="Автентифікація (SSO)" vertex="1">
+          <mxGeometry height="50" width="140" x="130" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_log_time" parent="uc_sys" style="ellipse;whiteSpace=wrap;html=1;" value="Внесення відпрацьованих годин" vertex="1">
+          <mxGeometry height="60" width="140" x="130" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_validate" parent="uc_sys" style="ellipse;whiteSpace=wrap;html=1;" value="Авто-валідація лімітів часу" vertex="1">
+          <mxGeometry height="50" width="140" x="230" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_overtime" parent="uc_sys" style="ellipse;whiteSpace=wrap;html=1;" value="Запит на оплату понаднормових" vertex="1">
+          <mxGeometry height="60" width="140" x="20" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_submit" parent="uc_sys" style="ellipse;whiteSpace=wrap;html=1;" value="Подача звіту за місяць" vertex="1">
+          <mxGeometry height="50" width="140" x="130" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_review" parent="uc_sys" style="ellipse;whiteSpace=wrap;html=1;" value="Рецензування звіту по проекту" vertex="1">
+          <mxGeometry height="60" width="140" x="130" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_reject" parent="uc_sys" style="ellipse;whiteSpace=wrap;html=1;" value="Повернення на доопрацювання" vertex="1">
+          <mxGeometry height="60" width="140" x="240" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_payroll" parent="uc_sys" style="ellipse;whiteSpace=wrap;html=1;" value="Генерація розрахункових листів" vertex="1">
+          <mxGeometry height="60" width="140" x="80" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_i1" edge="1" parent="uc_sys" source="uc_log_time" style="edgeStyle=none;html=1;endArrow=open;dashed=1;" target="uc_login" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_i2" edge="1" parent="uc_sys" source="uc_log_time" style="edgeStyle=none;html=1;endArrow=open;dashed=1;" target="uc_validate" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_e1" edge="1" parent="uc_sys" source="uc_overtime" style="edgeStyle=none;html=1;endArrow=open;dashed=1;" target="uc_log_time" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_e2" edge="1" parent="uc_sys" source="uc_reject" style="edgeStyle=none;html=1;endArrow=open;dashed=1;" target="uc_review" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="act_emp" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" value="Працівник" vertex="1">
+          <mxGeometry height="60" width="30" x="50" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="act_pm" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" value="Керівник&#xa;проекту" vertex="1">
+          <mxGeometry height="60" width="30" x="680" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="act_hr" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" value="HR/Payroll Admin" vertex="1">
+          <mxGeometry height="60" width="30" x="80" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="link_e1" edge="1" parent="1" source="act_emp" style="edgeStyle=none;html=1;endArrow=none;" target="uc_log_time">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link_e2" edge="1" parent="1" source="act_emp" style="edgeStyle=none;html=1;endArrow=none;" target="uc_submit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link_p1" edge="1" parent="1" source="act_pm" style="edgeStyle=none;html=1;endArrow=none;" target="uc_review">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="link_h1" edge="1" parent="1" source="act_hr" style="edgeStyle=none;html=1;endArrow=none;" target="uc_payroll">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Class Diagram (Pro)" id="V_gXH34-diN6X70tkGdJ">
+    <mxGraphModel dx="1426" dy="777" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c_emp" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;marginBottom=0;html=1;" value="Employee&#xa;--&#xa;- empId: UUID&#xa;- fullName: String&#xa;- roleLevel: String&#xa;- taxCode: String&#xa;--&#xa;+ submitTime(): Boolean&#xa;+ getCompensationDetails()" vertex="1">
+          <mxGeometry height="150" width="180" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c_time" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;marginBottom=0;html=1;" value="TimeEntry&#xa;--&#xa;- entryId: UUID&#xa;- date: Date&#xa;- hoursLogged: Float&#xa;- activityType: Enum&#xa;- isOvertime: Boolean&#xa;--&#xa;+ validateLimits(): Boolean" vertex="1">
+          <mxGeometry height="160" width="170" x="300" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c_proj" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;marginBottom=0;html=1;" value="Project&#xa;--&#xa;- projectId: UUID&#xa;- name: String&#xa;- budgetAllocated: Float&#xa;- status: String&#xa;--&#xa;+ getBillableHours(): Float" vertex="1">
+          <mxGeometry height="140" width="170" x="550" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c_slip" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;marginBottom=0;html=1;" value="Payslip (PayrollRecord)&#xa;--&#xa;- slipId: UUID&#xa;- periodStart: Date&#xa;- periodEnd: Date&#xa;- grossPay: Float&#xa;- netPay: Float&#xa;- totalTaxes: Float&#xa;--&#xa;+ generatePDF(): File" vertex="1">
+          <mxGeometry height="160" width="180" x="40" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="c_comp" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;marginBottom=0;html=1;" value="&lt;&lt;Abstract&gt;&gt;&#xa;CompensationItem&#xa;--&#xa;- itemId: UUID&#xa;- amount: Float&#xa;- isTaxable: Boolean&#xa;--&#xa;+ calculateValue(): Float" vertex="1">
+          <mxGeometry height="130" width="170" x="300" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="c_base" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;marginBottom=0;html=1;" value="BaseSalary&#xa;--&#xa;- hourlyRate: Float&#xa;- normalHours: Float&#xa;--&#xa;+ calculateValue()" vertex="1">
+          <mxGeometry height="100" width="150" x="120" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="c_over" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;marginBottom=0;html=1;" value="OvertimePay&#xa;--&#xa;- premiumRate: Float&#xa;- extraHours: Float&#xa;--&#xa;+ calculateValue()" vertex="1">
+          <mxGeometry height="100" width="150" x="310" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="c_bonus" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;marginBottom=0;html=1;" value="PerformanceBonus&#xa;--&#xa;- kpiScore: Float&#xa;- targetBonus: Float&#xa;--&#xa;+ calculateValue()" vertex="1">
+          <mxGeometry height="100" width="150" x="500" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c1" edge="1" parent="1" source="c_time" style="edgeStyle=none;html=1;endArrow=diamondThin;endFill=0;" target="c_emp" value="1..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c2" edge="1" parent="1" source="c_time" style="edgeStyle=none;html=1;endArrow=diamondThin;endFill=0;" target="c_proj" value="0..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c3" edge="1" parent="1" source="c_slip" style="edgeStyle=none;html=1;endArrow=diamondThin;endFill=0;" target="c_emp" value="1..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c4" edge="1" parent="1" source="c_comp" style="edgeStyle=none;html=1;endArrow=diamondThin;endFill=1;" target="c_slip" value="1..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c5" edge="1" parent="1" source="c_base" style="edgeStyle=none;html=1;endArrow=block;endFill=0;" target="c_comp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c6" edge="1" parent="1" source="c_over" style="edgeStyle=none;html=1;endArrow=block;endFill=0;" target="c_comp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_c7" edge="1" parent="1" source="c_bonus" style="edgeStyle=none;html=1;endArrow=block;endFill=0;" target="c_comp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Activity Diagram (Pro)" id="VdUK2Ppvj8d53993tMny">
+    <mxGraphModel dx="1200" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="a_start" value="" style="ellipse;html=1;shape=startState;fillColor=#000000;strokeColor=#ff0000;" vertex="1" parent="1">
+          <mxGeometry x="360" y="20" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="Збір даних про відпрацьовані&#xa;години (Time Entries)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" vertex="1" parent="1">
+          <mxGeometry x="285" y="80" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a_val" value="Дані&#xa;валідні?" style="rhombus;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="335" y="160" width="80" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a_err" value="Логування помилки та&#xa;сповіщення HR" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" vertex="1" parent="1">
+          <mxGeometry x="500" y="175" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a_end_err" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#ff0000;" vertex="1" parent="1">
+          <mxGeometry x="700" y="185" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="a_fork" value="" style="html=1;shape=line;strokeWidth=6;perimeter=orthogonalPerimeter;" vertex="1" parent="1">
+          <mxGeometry x="150" y="270" width="450" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="a2_1" value="Розрахунок Base Salary&#xa;(Стандартні години)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" vertex="1" parent="1">
+          <mxGeometry x="120" y="320" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a2_2" value="Розрахунок Overtime&#xa;(Понаднормові * rate)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" vertex="1" parent="1">
+          <mxGeometry x="300" y="320" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a2_3" value="Оцінка KPI та розрахунок&#xa;Performance Bonus" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" vertex="1" parent="1">
+          <mxGeometry x="480" y="320" width="150" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a_join" value="" style="html=1;shape=line;strokeWidth=6;perimeter=orthogonalPerimeter;" vertex="1" parent="1">
+          <mxGeometry x="150" y="410" width="450" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="Сумування Gross Pay&#xa;(До вирахування податків)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" vertex="1" parent="1">
+          <mxGeometry x="285" y="460" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a4" value="Виклик Tax Service для&#xa;вирахування податків" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" vertex="1" parent="1">
+          <mxGeometry x="285" y="540" width="180" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a5" value="Генерація Payslip та&#xa;ініціація банківського переказу" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" vertex="1" parent="1">
+          <mxGeometry x="270" y="620" width="210" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a_end" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#ff0000;" vertex="1" parent="1">
+          <mxGeometry x="360" y="710" width="30" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;" edge="1" parent="1" source="a_start" target="a1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;" edge="1" parent="1" source="a1" target="a_val">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a3" value="Ні" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;" edge="1" parent="1" source="a_val" target="a_err">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;" edge="1" parent="1" source="a_err" target="a_end_err">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a5" value="Так" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;" edge="1" parent="1" source="a_val" target="a_fork">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;entryX=0.5;entryY=0;" edge="1" parent="1" source="a_fork" target="a2_1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;entryX=0.5;entryY=0;" edge="1" parent="1" source="a_fork" target="a2_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;entryX=0.5;entryY=0;" edge="1" parent="1" source="a_fork" target="a2_3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;exitX=0.5;exitY=1;" edge="1" parent="1" source="a2_1" target="a_join">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;exitX=0.5;exitY=1;" edge="1" parent="1" source="a2_2" target="a_join">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;exitX=0.5;exitY=1;" edge="1" parent="1" source="a2_3" target="a_join">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;" edge="1" parent="1" source="a_join" target="a3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;" edge="1" parent="1" source="a3" target="a4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;" edge="1" parent="1" source="a4" target="a5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=classic;" edge="1" parent="1" source="a5" target="a_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Sequence Diagram (Pro)" id="ie-DE2c2Z8ZXTJXIODIo">
+    <mxGraphModel dx="1426" dy="777" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sq_emp" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;" value="Працівник" vertex="1">
+          <mxGeometry height="600" width="100" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_emp1" parent="sq_emp" style="html=1;points=[];perimeter=orthogonalPerimeter;" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="45" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="sq_api" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;" value="Workday API" vertex="1">
+          <mxGeometry height="600" width="100" x="200" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_api1" parent="sq_api" style="html=1;points=[];perimeter=orthogonalPerimeter;" value="" vertex="1">
+          <mxGeometry height="150" width="10" x="45" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e_api2" parent="sq_api" style="html=1;points=[];perimeter=orthogonalPerimeter;" value="" vertex="1">
+          <mxGeometry height="230" width="10" x="45" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="sq_db" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;" value="Database" vertex="1">
+          <mxGeometry height="600" width="100" x="360" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_db1" parent="sq_db" style="html=1;points=[];perimeter=orthogonalPerimeter;" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="45" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e_db2" parent="sq_db" style="html=1;points=[];perimeter=orthogonalPerimeter;" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="45" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="sq_not" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;" value="Notification Svc" vertex="1">
+          <mxGeometry height="600" width="100" x="520" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_not1" parent="sq_not" style="html=1;points=[];perimeter=orthogonalPerimeter;" value="" vertex="1">
+          <mxGeometry height="50" width="10" x="45" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="sq_pm" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;" value="Project Manager" vertex="1">
+          <mxGeometry height="600" width="100" x="680" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pm1" parent="sq_pm" style="html=1;points=[];perimeter=orthogonalPerimeter;" value="" vertex="1">
+          <mxGeometry height="40" width="10" x="45" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pm2" parent="sq_pm" style="html=1;points=[];perimeter=orthogonalPerimeter;" value="" vertex="1">
+          <mxGeometry height="230" width="10" x="45" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" edge="1" parent="1" source="e_emp1" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;" target="e_api1" value="submitReport(projectId)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="95" y="110" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2" edge="1" parent="1" source="e_api1" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;" target="e_db1" value="saveStatus(Pending)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="255" y="130" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3" edge="1" parent="1" source="e_api1" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;" target="e_not1" value="triggerAlert(PM_ID)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="255" y="200" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4" edge="1" parent="1" source="e_not1" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;" target="e_pm1" value="sendEmail(Action Required)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="575" y="220" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5" edge="1" parent="1" source="e_pm2" style="html=1;verticalAlign=bottom;endArrow=block;entryX=1;entryY=0;" target="e_api2" value="openReport(reportId)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="725" y="310" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6" edge="1" parent="1" source="e_api2" style="html=1;verticalAlign=bottom;endArrow=block;entryX=0;entryY=0;" target="e_db2" value="fetchDetails()">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="255" y="330" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m7" edge="1" parent="1" source="e_db2" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;exitX=0;exitY=1;" target="e_api2" value="reportData">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="255" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="alt_frame" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;width=80;height=40;boundedLbl=1;verticalAlign=middle;align=left;spacingLeft=5;" value="alt&#xa;[If Approved]" vertex="1">
+          <mxGeometry height="180" width="750" x="20" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="alt_line" parent="alt_frame" style="line;strokeWidth=1;dashed=1;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="750" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="txt_reject" parent="alt_frame" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;" value="[If Rejected]" vertex="1">
+          <mxGeometry height="20" width="80" x="5" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="m8" edge="1" parent="1" source="sq_pm" style="html=1;verticalAlign=bottom;endArrow=block;" target="e_api2" value="approve()">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="380" />
+            </Array>
+            <mxPoint x="725" y="380" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m9" edge="1" parent="1" source="e_api2" style="html=1;verticalAlign=bottom;endArrow=block;" target="sq_db" value="update(Approved)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="400" />
+            </Array>
+            <mxPoint x="255" y="400" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m10" edge="1" parent="1" source="e_api2" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" target="sq_emp" value="notify(Approved)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="420" />
+            </Array>
+            <mxPoint x="255" y="420" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11" edge="1" parent="1" source="sq_pm" style="html=1;verticalAlign=bottom;endArrow=block;" target="e_api2" value="reject(reason)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="470" />
+            </Array>
+            <mxPoint x="725" y="470" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m12" edge="1" parent="1" source="e_api2" style="html=1;verticalAlign=bottom;endArrow=block;" target="sq_db" value="update(Needs Revision)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="490" />
+            </Array>
+            <mxPoint x="255" y="490" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m13" edge="1" parent="1" source="e_api2" style="html=1;verticalAlign=bottom;endArrow=open;dashed=1;endSize=8;" target="sq_emp" value="notify(Reason)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="510" />
+            </Array>
+            <mxPoint x="255" y="510" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
