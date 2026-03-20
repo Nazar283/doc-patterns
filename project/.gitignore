@@ -1,0 +1,43 @@
+# Python
+# Byte-code files
+*.pyc
+__pycache__/
+
+# Distribution / packaging
+.Python
+build/
+dist/
+wheels/
+*.egg-info/
+*.egg
+
+# Testing and coverage
+.coverage
+.tox/
+.pytest_cache/
+nosetests.xml
+
+# Virtual environment
+venv/
+env/
+/bin
+/include
+/lib
+/lib64
+/share
+
+# Editors and IDEs
+.idea/  # For PyCharm
+.vscode/ # For VS Code
+*.swp
+*~
+
+# OS-specific files
+.DS_Store # macOS
+Thumbs.db # Windows
+
+# Jupyter Notebook files
+.ipynb_checkpoints
+
+# Ruff cache (if used)
+.ruff_cache
